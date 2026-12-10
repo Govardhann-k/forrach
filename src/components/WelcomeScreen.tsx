@@ -31,10 +31,10 @@ function getGreetingPrefix(hour: number): string {
 }
 
 function getAtmosphericNote(hour: number): string {
-  if (hour >= 5 && hour < 12) return "Soft morning light, gathered for you";
-  if (hour >= 12 && hour < 17) return "A quiet afternoon pause, just for you";
+  if (hour >= 5 && hour < 12) return "or like you prefer, MORNING!";
+  if (hour >= 12 && hour < 17) return "GOOD ACTUAL MORNING";
   if (hour >= 17 && hour < 21) return "Golden hour calm, held in mint and lily";
-  return "Late-night stillness, written for you";
+  return "😴😴";
 }
 
 interface CornerBloomProps {
