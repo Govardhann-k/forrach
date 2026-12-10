@@ -1,0 +1,6 @@
+{
+  "name": "For RACH — Botanical Love Notes",
+  "description": "An interactive mint-and-lily romantic web experience dedicated to RACH.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

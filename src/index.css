@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-mint-50: #F4FBF8;
+  --color-mint-100: #E8F8F2;
+  --color-mint-200: #D1F2E6;
+  --color-mint-300: #B4E6D4;
+  --color-sage-400: #7CA695;
+  --color-sage-500: #558270;
+  --color-botanical-700: #225442;
+  --color-botanical-900: #0F3D2E;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0F3D2E;
+    background-color: #E8F8F2;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.7) 0%, transparent 45%),
+      radial-gradient(circle at 82% 85%, rgba(180, 230, 212, 0.45) 0%, transparent 50%),
+      linear-gradient(145deg, #E8F8F2 0%, #DDF5EC 48%, #D1F2E6 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(15, 61, 46, 0.14);
+    color: #0F3D2E;
+  }
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 61, 46, 0.09);
+  box-shadow: 0 18px 44px -20px rgba(15, 61, 46, 0.14);
+}
+
+.glass-surface-elevated {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(15, 61, 46, 0.11);
+  box-shadow: 0 28px 64px -22px rgba(15, 61, 46, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
