@@ -676,7 +676,7 @@ export function WelcomeScreen({
                     </motion.button>
 
                     <p className="font-serif text-base italic text-[#2D6351] sm:text-lg">
-                      You&apos;re gonna have to wait a lil bit more sweetheartt, till 11:11
+                      You&apos;re gonna have to wait a lil bit more sweetheartt, but i do have something for ya 😉
                     </p>
                   </motion.div>
                 )}
