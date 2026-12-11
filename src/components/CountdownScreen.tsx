@@ -280,11 +280,11 @@ export function CountdownScreen({
     return () => window.clearInterval(interval);
   }, []);
 
-  // Reveal "catch me for next page" 10 seconds after entering the third page
+  // Reveal "catch me for next page" 5 seconds after entering the third page
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setShowCatchButton(true);
-    }, 10_000);
+    }, 5_000);
     return () => window.clearTimeout(timer);
   }, []);
 

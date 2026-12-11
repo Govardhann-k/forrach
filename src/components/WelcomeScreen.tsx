@@ -416,6 +416,11 @@ export function WelcomeScreen({
   ]);
 
   const isUnlocked = devUnlocked || now.getTime() >= UNLOCK_AT_MS;
+  const remainingMs = Math.max(0, UNLOCK_AT_MS - now.getTime());
+  const totalMinutesRemaining =
+    remainingMs > 0 ? Math.ceil(remainingMs / 60_000) : 0;
+  const hoursRemaining = Math.floor(totalMinutesRemaining / 60);
+  const minutesRemaining = totalMinutesRemaining % 60;
   const hour = now.getHours();
   const greetingPrefix = getGreetingPrefix(hour);
   const atmosphericNote = getAtmosphericNote(hour);
@@ -678,6 +683,36 @@ export function WelcomeScreen({
                     <p className="font-serif text-base italic text-[#2D6351] sm:text-lg">
                       You&apos;re gonna have to wait a lil bit more sweetheartt, but i do have something for ya 😉
                     </p>
+
+                    {totalMinutesRemaining > 0 && (
+                      <div
+                        aria-live="off"
+                        className="mt-1 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 border-t border-[#0F3D2E]/10 pt-3.5 text-[#3B6E5C]"
+                      >
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span className="font-serif text-xl font-medium tabular-nums text-[#175743] sm:text-[22px]">
+                            {hoursRemaining}
+                          </span>
+                          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#3B6E5C]/85">
+                            {hoursRemaining === 1 ? "hour" : "hours"}
+                          </span>
+                        </span>
+                        <span aria-hidden="true" className="text-[#3B6E5C]/45">
+                          ·
+                        </span>
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span className="font-serif text-xl font-medium tabular-nums text-[#175743] sm:text-[22px]">
+                            {minutesRemaining}
+                          </span>
+                          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#3B6E5C]/85">
+                            {minutesRemaining === 1 ? "minute" : "minutes"}
+                          </span>
+                        </span>
+                        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#3B6E5C]/70">
+                          to go
+                        </span>
+                      </div>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>

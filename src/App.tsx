@@ -2,11 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import { AnniversaryScreen } from "./components/AnniversaryScreen";
 import { CountdownScreen } from "./components/CountdownScreen";
+import { EndScreen } from "./components/EndScreen";
 import { LilyBorders } from "./components/LilyBorders";
 import { UsMomentsScreen } from "./components/UsMomentsScreen";
 import { WelcomeScreen } from "./components/WelcomeScreen";
+import { WhatsNextScreen } from "./components/WhatsNextScreen";
 
-type Screen = "welcome" | "anniversary" | "countdown" | "moments";
+type Screen =
+  | "welcome"
+  | "anniversary"
+  | "countdown"
+  | "moments"
+  | "whats-next"
+  | "end";
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>("welcome");
@@ -77,6 +85,20 @@ export default function App() {
             <UsMomentsScreen
               key="moments"
               onBack={() => setScreen("countdown")}
+              onHome={() => setScreen("welcome")}
+              onNext={() => setScreen("whats-next")}
+            />
+          )}
+          {screen === "whats-next" && (
+            <WhatsNextScreen
+              key="whats-next"
+              onHome={() => setScreen("welcome")}
+              onEnd={() => setScreen("end")}
+            />
+          )}
+          {screen === "end" && (
+            <EndScreen
+              key="end"
               onHome={() => setScreen("welcome")}
             />
           )}

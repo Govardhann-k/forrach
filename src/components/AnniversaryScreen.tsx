@@ -18,25 +18,9 @@ interface AnniversaryScreenProps {
 
 const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
 
-interface ElapsedTime {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-function getElapsedSince(isoDate: string, now: number): ElapsedTime {
+function getElapsedDaysSince(isoDate: string, now: number): number {
   const start = new Date(isoDate).getTime();
-  const diffSeconds = Math.max(0, Math.floor((now - start) / 1000));
-  const days = Math.floor(diffSeconds / 86400);
-  const hours = Math.floor((diffSeconds % 86400) / 3600);
-  const minutes = Math.floor((diffSeconds % 3600) / 60);
-  const seconds = diffSeconds % 60;
-  return { days, hours, minutes, seconds };
-}
-
-function padTwo(value: number): string {
-  return String(value).padStart(2, "0");
+  return Math.max(0, Math.floor((now - start) / 86_400_000));
 }
 
 export function AnniversaryScreen({ onHome, onNext }: AnniversaryScreenProps) {
@@ -66,7 +50,7 @@ export function AnniversaryScreen({ onHome, onNext }: AnniversaryScreenProps) {
   useEffect(() => {
     const interval = window.setInterval(() => {
       setNowMs(Date.now());
-    }, 1000);
+    }, 60_000);
     return () => window.clearInterval(interval);
   }, []);
 
@@ -104,14 +88,7 @@ export function AnniversaryScreen({ onHome, onNext }: AnniversaryScreenProps) {
     };
   }, [glowOpacity, glowPctX, glowPctY, normX, normY, prefersReducedMotion]);
 
-  const elapsed = getElapsedSince(ANNIVERSARY_CONFIG.saidYesDate, nowMs);
-
-  const timeUnits = [
-    { label: elapsed.days === 1 ? "Day" : "Days", value: String(elapsed.days) },
-    { label: elapsed.hours === 1 ? "Hour" : "Hours", value: padTwo(elapsed.hours) },
-    { label: elapsed.minutes === 1 ? "Minute" : "Minutes", value: padTwo(elapsed.minutes) },
-    { label: elapsed.seconds === 1 ? "Second" : "Seconds", value: padTwo(elapsed.seconds) },
-  ];
+  const elapsedDays = getElapsedDaysSince(ANNIVERSARY_CONFIG.saidYesDate, nowMs);
 
   return (
     <motion.section
@@ -244,23 +221,19 @@ export function AnniversaryScreen({ onHome, onNext }: AnniversaryScreenProps) {
                 </span>
               </motion.h1>
 
-              {/* Live Time Elapsed Counter */}
+              {/* Days-Only Elapsed Counter */}
               <motion.div
                 initial={prefersReducedMotion ? undefined : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.24, ease: EASE_LUXE }}
-                className="mx-auto mt-9 grid max-w-lg grid-cols-4 divide-x divide-[#0F3D2E]/12 border-y border-[#0F3D2E]/10 py-5"
+                className="mx-auto mt-9 flex max-w-xs flex-col items-center border-y border-[#0F3D2E]/10 py-6"
               >
-                {timeUnits.map((unit) => (
-                  <div key={unit.label} className="px-2">
-                    <div className="font-serif text-3xl font-semibold tracking-tight tabular-nums text-[#0F3D2E] sm:text-4xl">
-                      {unit.value}
-                    </div>
-                    <div className="mt-1 text-[11px] font-medium tracking-wide text-[#4D7F6D] sm:text-xs">
-                      {unit.label}
-                    </div>
-                  </div>
-                ))}
+                <div className="font-serif text-[clamp(3.75rem,9vw,5.75rem)] leading-none font-semibold tracking-tight tabular-nums text-[#0F3D2E]">
+                  {elapsedDays}
+                </div>
+                <div className="mt-2 font-serif text-xl font-medium italic tracking-wide text-[#3B6E5C] sm:text-2xl">
+                  {elapsedDays === 1 ? "Day" : "Days"}
+                </div>
               </motion.div>
 
               {/* Dedicated 1-Month Note */}

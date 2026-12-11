@@ -8,7 +8,7 @@ import {
 } from "motion/react";
 
 interface LilyBordersProps {
-  screen: "welcome" | "anniversary" | "countdown" | "moments";
+  screen: "welcome" | "anniversary" | "countdown" | "moments" | "whats-next" | "end";
 }
 
 function WhiteLilyCluster({ idPrefix }: { idPrefix: string }) {

@@ -12,7 +12,7 @@ export const ANNIVERSARY_CONFIG = {
    * Exact date & time she said "YES" (ISO format: YYYY-MM-DDTHH:mm:ss).
    * Used to calculate the live milestone counter on the celebration page.
    */
-  saidYesDate: "2026-11-11T23:30:00",
+  saidYesDate: "2026-11-11T23:11:00",
 
   /** Main celebration headline */
   headlineLead: "ITS BEEN ONE MONTH SINCE YOU'VE",
